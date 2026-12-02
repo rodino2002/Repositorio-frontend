@@ -159,9 +159,8 @@ export default function BuscaSemanticaActual() {
             filters,
         ],
         queryFn: getWorks,
+        refetchOnWindowFocus: false,
     })
-
-
 
     const handleFilter = (newYear?: string) => {
         const year = newYear || ""
