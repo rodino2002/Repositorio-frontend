@@ -9,6 +9,7 @@ import {
   CheckCircle2,
   Users,
 } from "lucide-react";
+import { ChartPieDonut } from "../charts/radialTCC";
 
 type StatCardProps = {
   icon: ReactNode;
@@ -107,13 +108,14 @@ export default function Dashboard() {
       </div>
 
       {/* TRABALHOS RECENTES */}
-      <div className="rounded-lg border bg-white p-4">
-        <p className="mb-3 text-xs font-medium uppercase tracking-wide text-muted-foreground">
-          Trabalhos recentes
-        </p>
-
-        {/* tabela ou lista de trabalhos */}
-      </div>
+     {/* GRÁFICOS */}
+<div className="grid grid-cols-1 gap-4 lg:grid-cols-1">
+  <ChartPieDonut
+    pendentes={stats?.pendentes ?? 0}
+    recusado={stats?.recusado ?? 0}
+    aprovados={stats?.aprovados ?? 0}
+  />
+</div>
 
     </div>
   );
