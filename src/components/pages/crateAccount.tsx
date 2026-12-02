@@ -23,6 +23,7 @@ export default function CreateAccount() {
 
     const [statusError, setStatusError] = useState(false);
     const [messageError, setMessageError] = useState("");
+    const [screen, setScreen] = useState(1)
 
 
     const [formData, setFormData] = useState<FormData>({
@@ -241,7 +242,7 @@ export default function CreateAccount() {
                 bi_number: formData.bi_number,
             };
 
-        
+
 
             await api.post(
                 "/auth/register",
@@ -251,6 +252,7 @@ export default function CreateAccount() {
             /**
              * Redirecionar para login
              */
+            setScreen(2)
             toast.success("Conta criada com sucesso!");
             //navigation("/login");
 
@@ -274,15 +276,15 @@ export default function CreateAccount() {
 
     return (
         <>
-        <Toaster/>
-        <div className="min-h-screen w-full flex">
+            <Toaster />
+            {screen === 1 ? <div className="min-h-screen w-full flex">
 
-            {/* ==========================================
+                {/* ==========================================
                 ÁREA DO FORMULÁRIO
             ========================================== */}
 
-            <div
-                className="
+                <div
+                    className="
                     w-full
                     min-h-screen
                     overflow-y-auto
@@ -290,121 +292,121 @@ export default function CreateAccount() {
                     items-center
                     justify-center
                 "
-            >
-                <div className="w-full py-10">
+                >
+                    <div className="w-full py-10">
 
-                    {/* LOGO */}
+                        {/* LOGO */}
 
-                    <div className="flex justify-center w-full">
+                        <div className="flex justify-center w-full">
 
-                        <img
-                            src="/logo_login.png"
-                            width={400}
-                            className="
+                            <img
+                                src="/logo_login.png"
+                                width={400}
+                                className="
                                 max-w-[280px]
                                 md:max-w-[400px]
                             "
-                            alt="Logo"
-                        />
+                                alt="Logo"
+                            />
 
-                    </div>
+                        </div>
 
 
-                    {/* TÍTULO */}
+                        {/* TÍTULO */}
 
-                    <div className="w-full -mt-10">
+                        <div className="w-full -mt-10">
 
-                        <p
-                            className="
+                            <p
+                                className="
                                 flex
                                 justify-center
                                 text-lg
                                 font-semibold
                                 text-[#0B1437]
                             "
-                        >
-                            Criar conta
-                        </p>
+                            >
+                                Criar conta
+                            </p>
 
-                        <p
-                            className="
+                            <p
+                                className="
                                 flex
                                 justify-center
                                 text-center
                                 text-sm
                                 text-[#465A9D]
                             "
-                        >
-                            Preencha os campos abaixo
-                            <br />
-                            para criar a sua conta.
-                        </p>
+                            >
+                                Preencha os campos abaixo
+                                <br />
+                                para criar a sua conta.
+                            </p>
 
-                    </div>
+                        </div>
 
 
-                    {/* ==========================================
+                        {/* ==========================================
                         FORMULÁRIO
                     ========================================== */}
 
-                    <div className="w-full grid place-items-center">
+                        <div className="w-full grid place-items-center">
 
-                        <form
-                            className="
+                            <form
+                                className="
                                 w-[85%]
                                 md:w-[65%]
                                 lg:w-[50%]
                                 xl:w-[45%]
                             "
-                            onSubmit={CriarConta}
-                            autoComplete="on"
-                        >
+                                onSubmit={CriarConta}
+                                autoComplete="on"
+                            >
 
-                            {/* ======================================
+                                {/* ======================================
                                 NÚMERO DO BI
                             ====================================== */}
 
-                            <div className="flex flex-col space-y-2 mt-6">
+                                <div className="flex flex-col space-y-2 mt-6">
 
-                                <label
-                                    className="
+                                    <label
+                                        className="
                                         text-[#2B3674]
                                         text-[14px]
                                         font-semibold
                                     "
-                                >
-                                    Número do Bilhete de Identidade
-                                </label>
+                                    >
+                                        Número do Bilhete de Identidade
+                                    </label>
 
-                                <div className="relative">
+                                    <div className="relative">
 
-                                    <input
-                                        required
-                                        type="text"
-                                        placeholder="Insira o número do BI"
-                                        value={formData.bi_number}
-                                        onChange={(e) => {
-                                            setStatusError(false);
+                                        <input
+                                            required
+                                            type="text"
+                                            placeholder="Insira o número do BI"
+                                            value={formData.bi_number}
+                                            onChange={(e) => {
+                                                setStatusError(false);
 
-                                            setFormData(
-                                                (prev) => ({
-                                                    ...prev,
-                                                    bi_number:
-                                                        e.target.value,
-                                                    nome: "",
-                                                })
-                                            );
-                                        }}
-                                        className={`
+                                                setFormData(
+                                                    (prev) => ({
+                                                        ...prev,
+                                                        bi_number:
+                                                            e.target.value,
+                                                        nome: "",
+                                                    })
+                                                );
+                                            }}
+                                            className={`
                                             p-2
                                             pr-30
                                             w-full
                                             ring-1
                                             rounded-[6px]
                                             ${statusError
-                                                ? "ring-[#EF4A00]"
-                                                : "ring-[#D4D9EA]"
-                                            }
+                                                    ? "ring-[#EF4A00]"
+                                                    : "ring-[#D4D9EA]"
+                                                }
                                             focus:ring-1
                                             focus:ring-[#FFC505]
                                             focus:outline-none
@@ -412,16 +414,16 @@ export default function CreateAccount() {
                                             text-sm
                                             placeholder-[#707EAE]
                                         `}
-                                    />
+                                        />
 
-                                    <button
-                                        type="button"
-                                        onClick={ValidarBI}
-                                        disabled={
-                                            validandoBI ||
-                                            !formData.bi_number
-                                        }
-                                        className="
+                                        <button
+                                            type="button"
+                                            onClick={ValidarBI}
+                                            disabled={
+                                                validandoBI ||
+                                                !formData.bi_number
+                                            }
+                                            className="
                                             absolute
                                             right-1
                                             top-1
@@ -437,41 +439,41 @@ export default function CreateAccount() {
                                             disabled:opacity-50
                                             disabled:cursor-not-allowed
                                         "
-                                    >
-                                        {validandoBI
-                                            ? "Validando..."
-                                            : "Validar BI"
-                                        }
-                                    </button>
+                                        >
+                                            {validandoBI
+                                                ? "Validando..."
+                                                : "Validar BI"
+                                            }
+                                        </button>
+
+                                    </div>
 
                                 </div>
 
-                            </div>
 
-
-                            {/* ======================================
+                                {/* ======================================
                                 NOME COMPLETO
                             ====================================== */}
 
-                            <div className="flex flex-col space-y-2 mt-6">
+                                <div className="flex flex-col space-y-2 mt-6">
 
-                                <label
-                                    className="
+                                    <label
+                                        className="
                                         text-[#2B3674]
                                         text-[14px]
                                         font-semibold
                                     "
-                                >
-                                    Nome completo
-                                </label>
+                                    >
+                                        Nome completo
+                                    </label>
 
-                                <input
-                                    required
-                                    type="text"
-                                    placeholder="Valide o BI para obter o seu nome"
-                                    value={formData.nome}
-                                    readOnly
-                                    className="
+                                    <input
+                                        required
+                                        type="text"
+                                        placeholder="Valide o BI para obter o seu nome"
+                                        value={formData.nome}
+                                        readOnly
+                                        className="
                                         p-2
                                         ring-1
                                         rounded-[6px]
@@ -483,55 +485,55 @@ export default function CreateAccount() {
                                         placeholder-[#707EAE]
                                         cursor-not-allowed
                                     "
-                                />
+                                    />
 
-                                {formData.nome && (
-                                    <p
-                                        className="
+                                    {formData.nome && (
+                                        <p
+                                            className="
                                             text-xs
                                             text-green-600
                                         "
-                                    >
-                                        ✓ Nome identificado com sucesso
-                                    </p>
-                                )}
+                                        >
+                                            ✓ Nome identificado com sucesso
+                                        </p>
+                                    )}
 
-                            </div>
+                                </div>
 
 
-                            {/* ======================================
+                                {/* ======================================
                                 EMAIL
                             ====================================== */}
 
-                            <div className="flex flex-col space-y-2 mt-6">
+                                <div className="flex flex-col space-y-2 mt-6">
 
-                                <label
-                                    className="
+                                    <label
+                                        className="
                                         text-[#2B3674]
                                         text-[14px]
                                         font-semibold
                                     "
-                                >
-                                    E-mail
-                                </label>
+                                    >
+                                        E-mail
+                                    </label>
 
-                                <input
-                                    required
-                                    type="email"
-                                    placeholder="Insira o seu e-mail"
-                                    value={formData.email}
-                                    onChange={(e) => {
-                                        setStatusError(false);
+                                    <input
+                                        required
+                                        type="email"
+                                        placeholder="Insira o seu e-mail"
+                                        value={formData.email}
+                                        onChange={(e) => {
+                                            setStatusError(false);
 
-                                        setFormData(
-                                            (prev) => ({
-                                                ...prev,
-                                                email:
-                                                    e.target.value,
-                                            })
-                                        );
-                                    }}
-                                    className="
+                                            setFormData(
+                                                (prev) => ({
+                                                    ...prev,
+                                                    email:
+                                                        e.target.value,
+                                                })
+                                            );
+                                        }}
+                                        className="
                                         p-2
                                         ring-1
                                         rounded-[6px]
@@ -543,41 +545,41 @@ export default function CreateAccount() {
                                         text-sm
                                         placeholder-[#707EAE]
                                     "
-                                />
+                                    />
 
-                            </div>
+                                </div>
 
 
-                            {/* ======================================
+                                {/* ======================================
                                 DEPARTAMENTO
                             ====================================== */}
 
-                            <div className="flex flex-col space-y-2 mt-6">
+                                <div className="flex flex-col space-y-2 mt-6">
 
-                                <label
-                                    className="
+                                    <label
+                                        className="
                                         text-[#2B3674]
                                         text-[14px]
                                         font-semibold
                                     "
-                                >
-                                    Departamento
-                                </label>
+                                    >
+                                        Departamento
+                                    </label>
 
-                                <select
-                                    required
-                                    disabled={
-                                        isLoadingdepartamentos
-                                    }
-                                    value={
-                                        formData.departamentoId
-                                    }
-                                    onChange={(e) =>
-                                        HandleDepartamentoChange(
-                                            e.target.value
-                                        )
-                                    }
-                                    className="
+                                    <select
+                                        required
+                                        disabled={
+                                            isLoadingdepartamentos
+                                        }
+                                        value={
+                                            formData.departamentoId
+                                        }
+                                        onChange={(e) =>
+                                            HandleDepartamentoChange(
+                                                e.target.value
+                                            )
+                                        }
+                                        className="
                                         p-2
                                         ring-1
                                         rounded-[6px]
@@ -590,65 +592,65 @@ export default function CreateAccount() {
                                         bg-white
                                         disabled:bg-gray-100
                                     "
-                                >
+                                    >
 
-                                    <option value="">
-                                        {isLoadingdepartamentos
-                                            ? "Carregando departamentos..."
-                                            : "Selecione o departamento"
-                                        }
-                                    </option>
+                                        <option value="">
+                                            {isLoadingdepartamentos
+                                                ? "Carregando departamentos..."
+                                                : "Selecione o departamento"
+                                            }
+                                        </option>
 
-                                    {departamentos?.map(
-                                        (departamento: any) => (
-                                            <option
-                                                key={
-                                                    departamento.id
-                                                }
-                                                value={
-                                                    departamento.id
-                                                }
-                                            >
-                                                {
-                                                    departamento.nome
-                                                }
-                                            </option>
-                                        )
-                                    )}
+                                        {departamentos?.map(
+                                            (departamento: any) => (
+                                                <option
+                                                    key={
+                                                        departamento.id
+                                                    }
+                                                    value={
+                                                        departamento.id
+                                                    }
+                                                >
+                                                    {
+                                                        departamento.nome
+                                                    }
+                                                </option>
+                                            )
+                                        )}
 
-                                </select>
+                                    </select>
 
-                            </div>
+                                </div>
 
 
-                            {/* ======================================
+                                {/* ======================================
                                 ESPECIALIDADES
                             ====================================== */}
 
-                            <div className="flex flex-col space-y-2 mt-6">
+                                <div className="flex flex-col space-y-2 mt-6">
 
-                                <label
-                                    className="
+                                    <label
+                                        className="
                                         text-[#2B3674]
                                         text-[14px]
                                         font-semibold
                                     "
-                                >
-                                    Especialidades
-                                </label>
+                                    >
+                                        Especialidades
+                                    </label>
 
-                                <select
-                                    required
-                                    disabled={
-                                        isLoadingEspecialidades
-                                    }
-                                    value={
-                                        formData.especialidadesIds
-                                    }
-                                    onChange={(e) =>
-                                        setFormData({...formData, especialidadesIds: e.target.value})
-                                    }
-                                    className="
+                                    <select
+                                        required
+                                        disabled={
+                                            isLoadingEspecialidades
+                                        }
+                                        value={
+                                            formData.especialidadesIds
+                                        }
+                                        onChange={(e) =>
+                                            setFormData({ ...formData, especialidadesIds: e.target.value })
+                                        }
+                                        className="
                                         p-2
                                         ring-1
                                         rounded-[6px]
@@ -661,75 +663,75 @@ export default function CreateAccount() {
                                         bg-white
                                         disabled:bg-gray-100
                                     "
-                                >
+                                    >
 
-                                    <option value="">
-                                        {isLoadingEspecialidades
-                                            ? "Carregando departamentos..."
-                                            : "Selecione o departamento"
-                                        }
-                                    </option>
-
-                                    {especialidadesFiltradas.map((especialidade: any) => (
-                                        <option key={especialidade.id} value={especialidade.id}>
-                                            {especialidade.nome}
+                                        <option value="">
+                                            {isLoadingEspecialidades
+                                                ? "Carregando departamentos..."
+                                                : "Selecione o departamento"
+                                            }
                                         </option>
-                                    ))}
 
-                                </select>
+                                        {especialidadesFiltradas.map((especialidade: any) => (
+                                            <option key={especialidade.id} value={especialidade.id}>
+                                                {especialidade.nome}
+                                            </option>
+                                        ))}
 
-                              
-
-                            </div>
+                                    </select>
 
 
-                            {/* ======================================
+
+                                </div>
+
+
+                                {/* ======================================
                                 SENHA
                             ====================================== */}
 
-                            <div className="flex flex-col space-y-2 mt-6">
+                                <div className="flex flex-col space-y-2 mt-6">
 
-                                <label
-                                    className="
+                                    <label
+                                        className="
                                         text-[#2B3674]
                                         text-[14px]
                                         font-semibold
                                     "
-                                >
-                                    Senha
-                                </label>
+                                    >
+                                        Senha
+                                    </label>
 
-                                <div
-                                    className="
+                                    <div
+                                        className="
                                         relative
                                         block
                                         rounded-lg
                                         items-center
                                     "
-                                >
+                                    >
 
-                                    <input
-                                        placeholder="Insira sua senha"
-                                        required
-                                        minLength={3}
-                                        value={formData.senha}
-                                        onChange={(e) => {
-                                            setStatusError(false);
+                                        <input
+                                            placeholder="Insira sua senha"
+                                            required
+                                            minLength={3}
+                                            value={formData.senha}
+                                            onChange={(e) => {
+                                                setStatusError(false);
 
-                                            setFormData(
-                                                (prev) => ({
-                                                    ...prev,
-                                                    senha:
-                                                        e.target.value,
-                                                })
-                                            );
-                                        }}
-                                        type={
-                                            isShow
-                                                ? "text"
-                                                : "password"
-                                        }
-                                        className="
+                                                setFormData(
+                                                    (prev) => ({
+                                                        ...prev,
+                                                        senha:
+                                                            e.target.value,
+                                                    })
+                                                );
+                                            }}
+                                            type={
+                                                isShow
+                                                    ? "text"
+                                                    : "password"
+                                            }
+                                            className="
                                             p-2
                                             rounded-[6px]
                                             ring-1
@@ -743,16 +745,16 @@ export default function CreateAccount() {
                                             pr-12
                                             w-full
                                         "
-                                    />
+                                        />
 
-                                    <button
-                                        onClick={() =>
-                                            setIsShow(
-                                                !isShow
-                                            )
-                                        }
-                                        type="button"
-                                        className="
+                                        <button
+                                            onClick={() =>
+                                                setIsShow(
+                                                    !isShow
+                                                )
+                                            }
+                                            type="button"
+                                            className="
                                             absolute
                                             inset-y-0
                                             right-0
@@ -762,75 +764,75 @@ export default function CreateAccount() {
                                             px-3
                                             cursor-pointer
                                         "
-                                    >
+                                        >
 
-                                        {isShow ? (
+                                            {isShow ? (
 
-                                            <svg
-                                                width="18"
-                                                height="18"
-                                                viewBox="0 0 20 20"
-                                                fill="none"
-                                                xmlns="http://www.w3.org/2000/svg"
-                                            >
-                                                <path
-                                                    d="M10 4C5.5 4 2.2 7.1 1 10C2.2 12.9 5.5 16 10 16C14.5 16 17.8 12.9 19 10C17.8 7.1 14.5 4 10 4ZM10 14C7.8 14 6 12.2 6 10C6 7.8 7.8 6 10 6C12.2 6 14 7.8 14 10C14 12.2 12.2 14 10 14Z"
-                                                    fill="#7D8CA6"
-                                                />
+                                                <svg
+                                                    width="18"
+                                                    height="18"
+                                                    viewBox="0 0 20 20"
+                                                    fill="none"
+                                                    xmlns="http://www.w3.org/2000/svg"
+                                                >
+                                                    <path
+                                                        d="M10 4C5.5 4 2.2 7.1 1 10C2.2 12.9 5.5 16 10 16C14.5 16 17.8 12.9 19 10C17.8 7.1 14.5 4 10 4ZM10 14C7.8 14 6 12.2 6 10C6 7.8 7.8 6 10 6C12.2 6 14 7.8 14 10C14 12.2 12.2 14 10 14Z"
+                                                        fill="#7D8CA6"
+                                                    />
 
-                                                <circle
-                                                    cx="10"
-                                                    cy="10"
-                                                    r="2"
-                                                    fill="#7D8CA6"
-                                                />
-                                            </svg>
+                                                    <circle
+                                                        cx="10"
+                                                        cy="10"
+                                                        r="2"
+                                                        fill="#7D8CA6"
+                                                    />
+                                                </svg>
 
-                                        ) : (
+                                            ) : (
 
-                                            <svg
-                                                width="18"
-                                                height="18"
-                                                viewBox="0 0 20 20"
-                                                fill="none"
-                                                xmlns="http://www.w3.org/2000/svg"
-                                            >
-                                                <path
-                                                    d="M2 2L18 18"
-                                                    stroke="#7D8CA6"
-                                                    strokeWidth="2"
-                                                />
+                                                <svg
+                                                    width="18"
+                                                    height="18"
+                                                    viewBox="0 0 20 20"
+                                                    fill="none"
+                                                    xmlns="http://www.w3.org/2000/svg"
+                                                >
+                                                    <path
+                                                        d="M2 2L18 18"
+                                                        stroke="#7D8CA6"
+                                                        strokeWidth="2"
+                                                    />
 
-                                                <path
-                                                    d="M10 4C5.5 4 2.2 7.1 1 10C2.2 12.9 5.5 16 10 16C11.2 16 12.3 15.8 13.3 15.4"
-                                                    stroke="#7D8CA6"
-                                                    strokeWidth="1.5"
-                                                />
+                                                    <path
+                                                        d="M10 4C5.5 4 2.2 7.1 1 10C2.2 12.9 5.5 16 10 16C11.2 16 12.3 15.8 13.3 15.4"
+                                                        stroke="#7D8CA6"
+                                                        strokeWidth="1.5"
+                                                    />
 
-                                                <path
-                                                    d="M7.3 4.5C8.2 4.2 9.1 4 10 4C14.5 4 17.8 7.1 19 10C18.5 11.2 17.7 12.3 16.7 13.2"
-                                                    stroke="#7D8CA6"
-                                                    strokeWidth="1.5"
-                                                />
-                                            </svg>
+                                                    <path
+                                                        d="M7.3 4.5C8.2 4.2 9.1 4 10 4C14.5 4 17.8 7.1 19 10C18.5 11.2 17.7 12.3 16.7 13.2"
+                                                        stroke="#7D8CA6"
+                                                        strokeWidth="1.5"
+                                                    />
+                                                </svg>
 
-                                        )}
+                                            )}
 
-                                    </button>
+                                        </button>
+
+                                    </div>
 
                                 </div>
 
-                            </div>
 
-
-                            {/* ======================================
+                                {/* ======================================
                                 MENSAGEM DE ERRO
                             ====================================== */}
 
-                            {statusError && (
+                                {statusError && (
 
-                                <div
-                                    className="
+                                    <div
+                                        className="
                                         mt-4
                                         p-3
                                         rounded-[6px]
@@ -838,29 +840,29 @@ export default function CreateAccount() {
                                         border
                                         border-red-200
                                     "
-                                >
+                                    >
 
-                                    <p
-                                        className="
+                                        <p
+                                            className="
                                             text-sm
                                             text-[#ED5656]
                                         "
-                                    >
-                                        {messageError}
-                                    </p>
+                                        >
+                                            {messageError}
+                                        </p>
 
-                                </div>
+                                    </div>
 
-                            )}
+                                )}
 
 
-                            {/* ======================================
+                                {/* ======================================
                                 BOTÃO CRIAR CONTA
                             ====================================== */}
 
-                            <button
-                                disabled={loading}
-                                className="
+                                <button
+                                    disabled={loading}
+                                    className="
                                     w-full
                                     h-12
                                     p-2
@@ -877,22 +879,22 @@ export default function CreateAccount() {
                                     disabled:opacity-60
                                     disabled:cursor-not-allowed
                                 "
-                                type="submit"
-                            >
+                                    type="submit"
+                                >
 
-                                {loading ? (
+                                    {loading ? (
 
-                                    <div
-                                        className="
+                                        <div
+                                            className="
                                             flex
                                             justify-center
                                             items-center
                                             gap-2
                                         "
-                                    >
+                                        >
 
-                                        <div
-                                            className="
+                                            <div
+                                                className="
                                                 w-4
                                                 h-4
                                                 border-2
@@ -901,25 +903,25 @@ export default function CreateAccount() {
                                                 rounded-full
                                                 animate-spin
                                             "
-                                        />
+                                            />
 
-                                        Criando conta...
+                                            Criando conta...
 
-                                    </div>
+                                        </div>
 
-                                ) : (
-                                    "Criar conta"
-                                )}
+                                    ) : (
+                                        "Criar conta"
+                                    )}
 
-                            </button>
+                                </button>
 
 
-                            {/* ======================================
+                                {/* ======================================
                                 LINK LOGIN
                             ====================================== */}
 
-                            <div
-                                className="
+                                <div
+                                    className="
                                     w-full
                                     flex
                                     flex-col
@@ -927,48 +929,48 @@ export default function CreateAccount() {
                                     items-center
                                     pb-8
                                 "
-                            >
+                                >
 
-                                <p
-                                    className="
+                                    <p
+                                        className="
                                         text-[#0B1437]
                                         text-center
                                     "
-                                >
-                                    Já tem uma conta?
-                                </p>
+                                    >
+                                        Já tem uma conta?
+                                    </p>
 
-                                <button
-                                    type="button"
-                                    className="
+                                    <button
+                                        type="button"
+                                        className="
                                         text-[#487FFF]
                                         text-center
                                         cursor-pointer
                                         hover:underline
                                     "
-                                    onClick={() =>
-                                        navigation("/login")
-                                    }
-                                >
-                                    Iniciar sessão
-                                </button>
+                                        onClick={() =>
+                                            navigation("/login")
+                                        }
+                                    >
+                                        Iniciar sessão
+                                    </button>
 
-                            </div>
+                                </div>
 
-                        </form>
+                            </form>
+
+                        </div>
 
                     </div>
 
                 </div>
 
-            </div>
 
-
-            {/* ==========================================
+                {/* ==========================================
                 IMAGEM LATERAL
             ========================================== */}
 
-            {/* <div
+                {/* <div
                 className="
                     hidden
                     lg:block
@@ -992,6 +994,47 @@ export default function CreateAccount() {
 
             </div> */}
 
-        </div></>
+            </div> :
+
+                <div className="min-h-screen w-full flex items-center justify-center px-4 py-10 bg-white">
+                    <div className="w-full max-w-md flex flex-col items-center text-center">
+
+                        {/* LOGO */}
+                        <div className="flex justify-center w-full">
+                            <img src="/logo_login.png" width={400} className="max-w-[280px] md:max-w-[400px]" alt="Logo" />
+                        </div>
+
+                        {/* ÍCONE DE SUCESSO */}
+                        <div className="w-20 h-20 mt-2 rounded-full bg-green-50 flex items-center justify-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" className="w-10 h-10 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                                <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+                            </svg>
+                        </div>
+
+                        {/* MENSAGEM */}
+                        <div className="mt-6 space-y-3 px-2">
+                            <h2 className="text-xl font-semibold text-[#0B1437]">
+                                Conta criada com sucesso!
+                            </h2>
+
+                            <p className="text-sm leading-6 text-[#465A9D]">
+                                O seu registo foi realizado com sucesso. Já pode iniciar sessão e aceder à plataforma.
+                            </p>
+                        </div>
+
+                        {/* BOTÃO LOGIN */}
+                        <button type="button" onClick={() => navigation("/login")} className="w-full h-12 p-2 mt-8 rounded-[6px] cursor-pointer bg-[#161a47] transition duration-150 text-white font-semibold hover:opacity-95">
+                            Ir para o login
+                        </button>
+
+                        <p className="mt-5 text-xs text-[#707EAE]">
+                            Obrigado por se registar no nosso sistema.
+                        </p>
+
+                    </div>
+                </div>
+
+            }
+        </>
     );
 }
