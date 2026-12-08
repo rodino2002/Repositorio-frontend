@@ -11,6 +11,7 @@ interface FormData {
     senha: string;
     departamentoId: string;
     especialidadesIds: string;
+    matricula: string;
     bi_number: string;
 }
 
@@ -33,6 +34,7 @@ export default function CreateAccount() {
         departamentoId: "",
         especialidadesIds: "",
         bi_number: "",
+        matricula: "",
     });
 
     /**
@@ -240,6 +242,7 @@ export default function CreateAccount() {
                 especialidadesIds: [Number(formData.especialidadesIds)],
 
                 bi_number: formData.bi_number,
+                matricula: formData.matricula,
             };
 
 
@@ -502,38 +505,41 @@ export default function CreateAccount() {
 
 
                                 {/* ======================================
-                                EMAIL
+                                EMAIL e nº de matricula 
                             ====================================== */}
+                                <div className="flex w-full items-center space-x-2 justify-between
+                            ">
 
-                                <div className="flex flex-col space-y-2 mt-6">
 
-                                    <label
-                                        className="
+                                    <div className="flex flex-col space-y-2 mt-6 w-full">
+
+                                        <label
+                                            className="
                                         text-[#2B3674]
                                         text-[14px]
                                         font-semibold
                                     "
-                                    >
-                                        E-mail
-                                    </label>
+                                        >
+                                            E-mail
+                                        </label>
 
-                                    <input
-                                        required
-                                        type="email"
-                                        placeholder="Insira o seu e-mail"
-                                        value={formData.email}
-                                        onChange={(e) => {
-                                            setStatusError(false);
+                                        <input
+                                            required
+                                            type="email"
+                                            placeholder="Insira o seu e-mail"
+                                            value={formData.email}
+                                            onChange={(e) => {
+                                                setStatusError(false);
 
-                                            setFormData(
-                                                (prev) => ({
-                                                    ...prev,
-                                                    email:
-                                                        e.target.value,
-                                                })
-                                            );
-                                        }}
-                                        className="
+                                                setFormData(
+                                                    (prev) => ({
+                                                        ...prev,
+                                                        email:
+                                                            e.target.value,
+                                                    })
+                                                );
+                                            }}
+                                            className="
                                         p-2
                                         ring-1
                                         rounded-[6px]
@@ -545,10 +551,57 @@ export default function CreateAccount() {
                                         text-sm
                                         placeholder-[#707EAE]
                                     "
-                                    />
+                                        />
 
+                                    </div>
+                                    {/* ======================================
+                                EMAIL
+                            ====================================== */}
+
+                                    <div className="flex flex-col space-y-2 mt-6 w-full">
+
+                                        <label
+                                            className="
+                                        text-[#2B3674]
+                                        text-[14px]
+                                        font-semibold
+                                    "
+                                        >
+                                            Nº de matrícula
+                                        </label>
+
+                                        <input
+                                            required
+                                            type="number"
+                                            placeholder="Insira o seu número de matrícula"
+                                            value={formData.matricula}
+                                            onChange={(e) => {
+                                                setStatusError(false);
+
+                                                setFormData(
+                                                    (prev) => ({
+                                                        ...prev,
+                                                        matricula:
+                                                            e.target.value,
+                                                    })
+                                                );
+                                            }}
+                                            className="
+                                        p-2
+                                        ring-1
+                                        rounded-[6px]
+                                        ring-[#D4D9EA]
+                                        focus:ring-1
+                                        focus:ring-[#FFC505]
+                                        focus:outline-none
+                                        text-[#143163]
+                                        text-sm
+                                        placeholder-[#707EAE]
+                                    "
+                                        />
+
+                                    </div>
                                 </div>
-
 
                                 {/* ======================================
                                 DEPARTAMENTO

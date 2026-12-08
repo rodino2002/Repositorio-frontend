@@ -1547,7 +1547,7 @@ export default function BuscaSemanticaActual() {
                                                                 <div className="mt-1 flex flex-wrap items-center gap-x-2 text-sm">
 
                                                                     <span className="text-zinc-600">
-                                                                        {item.autor?.nome || "Autor não informado"}
+                                                                        {item.autor || "Autor não informado"}
                                                                     </span>
 
                                                                     <span className="text-zinc-400">

@@ -5,6 +5,8 @@ import { toast } from "sonner"
 import { Toaster } from "../ui/sonner"
 import { Spinner } from "../utils/spinner"
 import { AuthContext } from "@/Context/auth.context"
+// import loginIMG from "./../../assets/loginIMG.png";
+
 
 function Login() {
 
@@ -67,13 +69,23 @@ return (
     <>
         <Toaster position="top-right" richColors />
 
-        <div className="min-h-screen w-full flex bg-white">
+<div className="relative isolate min-h-screen w-full flex bg-white overflow-hidden">
+            {/* BACKGROUND - APENAS MOBILE */}
+    <div className="absolute inset-0 -z-10 lg:hidden">
+        {/* <img
+            src={"/loginIMG.png"}
+            alt="imagem de fundo"
+            className="w-full h-full object-cover blur-[3px] opacity-20"
+        />
+        <div className="absolute inset-0 " /> */}
+    </div>
 
             {/* =====================================================
                 LADO DO FORMULÁRIO
             ====================================================== */}
             <div
                 className="
+                relative z-10 
                     w-full
                     lg:w-1/2
                     min-h-screen
