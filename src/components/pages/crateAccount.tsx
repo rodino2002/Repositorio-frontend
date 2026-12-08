@@ -511,7 +511,7 @@ export default function CreateAccount() {
                             ">
 
 
-                                    <div className="flex flex-col space-y-2 mt-6 w-full">
+                                    <div className="flex flex-col space-y-2 mt-6 w-full min-w-0">
 
                                         <label
                                             className="
@@ -558,7 +558,7 @@ export default function CreateAccount() {
                                 EMAIL
                             ====================================== */}
 
-                                    <div className="flex flex-col space-y-2 mt-6 w-full">
+                                    <div className="flex flex-col space-y-2 mt-6 min-w-0 w-full">
 
                                         <label
                                             className="
