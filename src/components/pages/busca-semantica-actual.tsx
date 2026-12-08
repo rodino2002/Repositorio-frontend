@@ -527,6 +527,13 @@ export default function BuscaSemanticaActual() {
                                 )}
                             </button>
                         </form>
+                         {/* RODAPÉ */}<a href="/criar-conta" target="_blank"  >
+                            <p className="w-ful mt-2 text-center text-[12px] text-red-400">
+                               Criar conta <span className="text-white/80
+                                hover:text-white/60 
+                               transition-all"> aqui</span>
+                            </p>
+                            </a>
 
                         {/* RODAPÉ */}
                         <div className="mt-5 border-t border-white/10 pt-4 text-center">
