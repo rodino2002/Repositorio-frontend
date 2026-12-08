@@ -15,7 +15,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from ".
 import { useEspecialities } from "../hooks/useEspecialities"
 import { useTipoTrabalhos } from "../hooks/useTipoTrabalho"
 import { readPdf } from "./../service/pdf-extractor/pdf-reader";
-import type { IAcademicExtraction, IPdfDocument } from "./../service/pdf-extractor/types";
+import type { IAcademicExtraction} from "./../service/pdf-extractor/types";
 import { extractMetadata } from "../service/pdf-extractor"
 
 type props = {
@@ -252,13 +252,13 @@ export default function CreateWorks({ onClose, isOpen }: props) {
     }));
 }, [pdfDocument]);
 
-const normalizar = (value: string) =>
-    value
-        .normalize("NFD")
-        .replace(/[\u0300-\u036f]/g, "")
-        .replace(/\s+/g, " ")
-        .trim()
-        .toLowerCase();
+// const normalizar = (value: string) =>
+//     value
+//         .normalize("NFD")
+//         .replace(/[\u0300-\u036f]/g, "")
+//         .replace(/\s+/g, " ")
+//         .trim()
+//         .toLowerCase();
 
 const normalizarCurso = (value: string) =>
     value
