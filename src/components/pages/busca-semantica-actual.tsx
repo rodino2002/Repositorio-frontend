@@ -1667,7 +1667,7 @@ export default function BuscaSemanticaActual() {
                                         line-clamp-3
                                     "
                                                         >
-                                                            {item.resumo || "Resumo não disponível."}
+                                                            {item.resumo + " ..." || "Resumo não disponível."}
                                                         </p>
 
 
