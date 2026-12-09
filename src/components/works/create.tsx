@@ -157,7 +157,7 @@ export default function CreateWorks({ onClose, isOpen }: props) {
 
             const body = {
                 titulo: formData?.titulo,
-                resumo: formData?.resumo,
+                resumo: formData?.resumo?.slice(0, 1000).trim() || "",
                 autor: formData?.autor,
                 fileUrl: urlFile ?? "",
                 departamentoId: Number(formData.departamentoId),
@@ -248,7 +248,7 @@ export default function CreateWorks({ onClose, isOpen }: props) {
         ...prev,
         titulo: pdfDocument.titulo || prev.titulo,
         autor: pdfDocument.autor?.[0] || prev.autor,
-        resumo: pdfDocument.resumo || prev.resumo,
+        resumo: pdfDocument.resumo?.slice(0, 1000).trim() || prev.resumo?.slice(0, 1000).trim(),
     }));
 }, [pdfDocument]);
 
@@ -288,7 +288,6 @@ useEffect(() => {
     }));
 }, [pdfDocument, especialities, formDataFiles]);
 
-console.log(formData, formDataFiles)
 
 
     return (
@@ -358,7 +357,7 @@ console.log(formData, formDataFiles)
                         </div>
                         <div className="flex flex-col space-y-2 mt-6">
                             <label className="text-[#143163] text-[14px] font-semibold">Resumo do trabalho</label>
-                            <textarea required value={formData.resumo} onChange={(e) => setFormData({ ...formData, resumo: e.target.value })}
+                            <textarea maxLength={5000} required value={formData.resumo} onChange={(e) => setFormData({ ...formData, resumo: e.target.value })}
                                 className={`h-20 p-2 ring-1 rounded-[6px] ring-[#D4D9EA] focus:ring-1 focus:ring-[#FFC505] focus:outline-none text-[#143163] text-sm`} />
                         </div>
                         <div className="flex flex-col space-y-2 mt-6">
