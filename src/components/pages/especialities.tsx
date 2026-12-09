@@ -332,7 +332,7 @@ export default function Especialidades() {
                                     </>
                                 ) :
                                     <tr>
-                                        <td colSpan={4} className="text-center py-6">Nenhum movimento encontrado no momento.</td>
+                                        <td colSpan={4} className="text-center py-6">Nenhuma especialidade encontrada no momento.</td>
                                     </tr>
                             }
 

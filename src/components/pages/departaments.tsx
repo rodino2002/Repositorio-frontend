@@ -327,7 +327,7 @@ export default function Departamentos() {
                                     </>
                                 ) :
                                     <tr>
-                                        <td colSpan={4} className="text-center py-6">Nenhum movimento encontrado no momento.</td>
+                                        <td colSpan={4} className="text-center py-6">Nenhum departamento encontrado no momento.</td>
                                     </tr>
                             }
 
