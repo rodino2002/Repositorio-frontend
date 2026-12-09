@@ -36,7 +36,7 @@ export default function Trabalhos() {
     }, [isEstudante]);
 
     const isMyWorks = isEstudante || (isProfessor && activeTab === "meus");
-    const canCreate = isProfessor || isEstudante;
+    const canCreate = isProfessor || isEstudante || isAdmin;
     const canValidate = isAdmin || isAvaliador;
 
     const getWorks = async () => {
